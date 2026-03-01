@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% set page_title = title|default('Catàleg de Productes') %}
+{% set acts = show_actions|default(false) %}
+{% set new_btn = show_new_button|default(false) %}
+{% set empty_msg = empty_message|default('No hi ha cap producte disponible en aquest moment.') %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>{{ page_title }}</h1>
+        {% if new_btn %}
+            <a href="{{ path('app_product_new') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Nou Producte</a>
+        {% endif %}
+    </div>
+
+    {% if products is empty %}
+        <div class="alert alert-info text-center">
+            {{ empty_msg }}
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-md-3 row-cols-xl-4 g-4">
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm transition-hover">
+                        {% if product.image %}
+                            <img src="{{ product.image }}" class="card-img-top" alt="{{ product.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <i class="bi bi-image" style="font-size: 3rem;"></i>
+                            </div>
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate" title="{{ product.title }}">{{ product.title }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted fw-bold">{{ product.price|number_format(2, ',', '.') }} €</h6>
+                            <p class="card-text flex-grow-1 text-muted small">{{ product.description|slice(0, 100) ~ (product.description|length > 100 ? '...' : '') }}</p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                <small class="text-muted"><i class="bi bi-person-circle"></i> {{ product.owner.name }}</small>
+                                <small class="text-muted"><i class="bi bi-calendar3"></i> {{ product.createdAt ? product.createdAt|date('d/m/Y') : '' }}</small>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-outline-primary btn-sm w-100 {% if acts %}me-1{% endif %}">Veure detall</a>
+                            
+                            {% if acts %}
+                                <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-outline-secondary btn-sm me-1" title="Editar"><i class="bi bi-pencil"></i></a>
+                                
+                                <form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}" onsubmit="return confirm('N\'estàs segur que vols esborrar aquest producte?');" style="display:inline-block;">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+                                    <button class="btn btn-outline-danger btn-sm" title="Esborrar"><i class="bi bi-trash"></i></button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <style>
+        .transition-hover {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .transition-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+        }
+    </style>
+{% endblock %}

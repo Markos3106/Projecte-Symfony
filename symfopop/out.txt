@@ -1,0 +1,112 @@
+Linting Generated Files With:
+Bundled PHP-CS-Fixer & Bundled PHP-CS-Fixer Configuration
+
+
+In ExceptionConverter.php line 63:
+                                                              
+  [Doctrine\DBAL\Exception\InvalidFieldNameException (1054)]  
+  An exception occurred while executing a q                   
+  uery: SQLSTATE[42S22]: Column not found:                    
+  1054 Unknown column 'ccsa.FULL_COLLATION_                   
+  NAME' in 'on clause'                                        
+                                                              
+
+Exception trace:
+  at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\API\MySQL\ExceptionConverter.php:63
+ Doctrine\DBAL\Driver\API\MySQL\ExceptionConverter->convert() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Connection.php:1460
+ Doctrine\DBAL\Connection->handleDriverException() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Connection.php:1396
+ Doctrine\DBAL\Connection->convertExceptionDuringQuery() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Connection.php:809
+ Doctrine\DBAL\Connection->executeQuery() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\MySQLSchemaManager.php:492
+ Doctrine\DBAL\Schema\MySQLSchemaManager->fetchTableOptionsByTable() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\AbstractSchemaManager.php:246
+ Doctrine\DBAL\Schema\AbstractSchemaManager->listTables() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\AbstractSchemaManager.php:1421
+ Doctrine\DBAL\Schema\AbstractSchemaManager->introspectSchema() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Generator\DiffGenerator.php:135
+ Doctrine\Migrations\Generator\DiffGenerator->createFromSchema() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Generator\DiffGenerator.php:73
+ Doctrine\Migrations\Generator\DiffGenerator->generate() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Tools\Console\Command\DiffCommand.php:142
+ Doctrine\Migrations\Tools\Console\Command\DiffCommand->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\Command.php:341
+ Symfony\Component\Console\Command\Command->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\LazyCommand.php:77
+ Symfony\Component\Console\Command\LazyCommand->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\maker-bundle\src\Maker\MakeMigration.php:120
+ Symfony\Bundle\MakerBundle\Maker\MakeMigration->generate() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\maker-bundle\src\Command\MakerCommand.php:107
+ Symfony\Bundle\MakerBundle\Command\MakerCommand->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\Command.php:341
+ Symfony\Component\Console\Command\Command->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:1117
+ Symfony\Component\Console\Application->doRunCommand() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\framework-bundle\Console\Application.php:123
+ Symfony\Bundle\FrameworkBundle\Console\Application->doRunCommand() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:356
+ Symfony\Component\Console\Application->doRun() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\framework-bundle\Console\Application.php:77
+ Symfony\Bundle\FrameworkBundle\Console\Application->doRun() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:195
+ Symfony\Component\Console\Application->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\runtime\Runner\Symfony\ConsoleApplicationRunner.php:49
+ Symfony\Component\Runtime\Runner\Symfony\ConsoleApplicationRunner->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\autoload_runtime.php:32
+ require_once() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\bin\console:15
+
+In Exception.php line 24:
+                                               
+  [Doctrine\DBAL\Driver\PDO\Exception (1054)]  
+  SQLSTATE[42S22]: Column not found: 1054 U    
+  nknown column 'ccsa.FULL_COLLATION_NAME'     
+  in 'on clause'                               
+                                               
+
+Exception trace:
+  at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\PDO\Exception.php:24
+ Doctrine\DBAL\Driver\PDO\Exception::new() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\PDO\Statement.php:57
+ Doctrine\DBAL\Driver\PDO\Statement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\Middleware\AbstractStatementMiddleware.php:24
+ Doctrine\DBAL\Driver\Middleware\AbstractStatementMiddleware->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Logging\Statement.php:46
+ Doctrine\DBAL\Logging\Statement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\Middleware\AbstractStatementMiddleware.php:24
+ Doctrine\DBAL\Driver\Middleware\AbstractStatementMiddleware->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\doctrine-bridge\Middleware\Debug\Statement.php:58
+ Symfony\Bridge\Doctrine\Middleware\Debug\Statement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Connection.php:802
+ Doctrine\DBAL\Connection->executeQuery() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\MySQLSchemaManager.php:492
+ Doctrine\DBAL\Schema\MySQLSchemaManager->fetchTableOptionsByTable() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\AbstractSchemaManager.php:246
+ Doctrine\DBAL\Schema\AbstractSchemaManager->listTables() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\AbstractSchemaManager.php:1421
+ Doctrine\DBAL\Schema\AbstractSchemaManager->introspectSchema() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Generator\DiffGenerator.php:135
+ Doctrine\Migrations\Generator\DiffGenerator->createFromSchema() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Generator\DiffGenerator.php:73
+ Doctrine\Migrations\Generator\DiffGenerator->generate() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Tools\Console\Command\DiffCommand.php:142
+ Doctrine\Migrations\Tools\Console\Command\DiffCommand->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\Command.php:341
+ Symfony\Component\Console\Command\Command->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\LazyCommand.php:77
+ Symfony\Component\Console\Command\LazyCommand->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\maker-bundle\src\Maker\MakeMigration.php:120
+ Symfony\Bundle\MakerBundle\Maker\MakeMigration->generate() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\maker-bundle\src\Command\MakerCommand.php:107
+ Symfony\Bundle\MakerBundle\Command\MakerCommand->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\Command.php:341
+ Symfony\Component\Console\Command\Command->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:1117
+ Symfony\Component\Console\Application->doRunCommand() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\framework-bundle\Console\Application.php:123
+ Symfony\Bundle\FrameworkBundle\Console\Application->doRunCommand() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:356
+ Symfony\Component\Console\Application->doRun() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\framework-bundle\Console\Application.php:77
+ Symfony\Bundle\FrameworkBundle\Console\Application->doRun() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:195
+ Symfony\Component\Console\Application->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\runtime\Runner\Symfony\ConsoleApplicationRunner.php:49
+ Symfony\Component\Runtime\Runner\Symfony\ConsoleApplicationRunner->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\autoload_runtime.php:32
+ require_once() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\bin\console:15
+
+In Statement.php line 55:
+                                             
+  [PDOException (42S22)]                     
+  SQLSTATE[42S22]: Column not found: 1054 U  
+  nknown column 'ccsa.FULL_COLLATION_NAME'   
+  in 'on clause'                             
+                                             
+
+Exception trace:
+  at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\PDO\Statement.php:55
+ PDOStatement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\PDO\Statement.php:55
+ Doctrine\DBAL\Driver\PDO\Statement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\Middleware\AbstractStatementMiddleware.php:24
+ Doctrine\DBAL\Driver\Middleware\AbstractStatementMiddleware->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Logging\Statement.php:46
+ Doctrine\DBAL\Logging\Statement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Driver\Middleware\AbstractStatementMiddleware.php:24
+ Doctrine\DBAL\Driver\Middleware\AbstractStatementMiddleware->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\doctrine-bridge\Middleware\Debug\Statement.php:58
+ Symfony\Bridge\Doctrine\Middleware\Debug\Statement->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Connection.php:802
+ Doctrine\DBAL\Connection->executeQuery() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\MySQLSchemaManager.php:492
+ Doctrine\DBAL\Schema\MySQLSchemaManager->fetchTableOptionsByTable() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\AbstractSchemaManager.php:246
+ Doctrine\DBAL\Schema\AbstractSchemaManager->listTables() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\dbal\src\Schema\AbstractSchemaManager.php:1421
+ Doctrine\DBAL\Schema\AbstractSchemaManager->introspectSchema() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Generator\DiffGenerator.php:135
+ Doctrine\Migrations\Generator\DiffGenerator->createFromSchema() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Generator\DiffGenerator.php:73
+ Doctrine\Migrations\Generator\DiffGenerator->generate() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\doctrine\migrations\src\Tools\Console\Command\DiffCommand.php:142
+ Doctrine\Migrations\Tools\Console\Command\DiffCommand->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\Command.php:341
+ Symfony\Component\Console\Command\Command->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\LazyCommand.php:77
+ Symfony\Component\Console\Command\LazyCommand->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\maker-bundle\src\Maker\MakeMigration.php:120
+ Symfony\Bundle\MakerBundle\Maker\MakeMigration->generate() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\maker-bundle\src\Command\MakerCommand.php:107
+ Symfony\Bundle\MakerBundle\Command\MakerCommand->execute() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Command\Command.php:341
+ Symfony\Component\Console\Command\Command->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:1117
+ Symfony\Component\Console\Application->doRunCommand() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\framework-bundle\Console\Application.php:123
+ Symfony\Bundle\FrameworkBundle\Console\Application->doRunCommand() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:356
+ Symfony\Component\Console\Application->doRun() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\framework-bundle\Console\Application.php:77
+ Symfony\Bundle\FrameworkBundle\Console\Application->doRun() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\console\Application.php:195
+ Symfony\Component\Console\Application->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\symfony\runtime\Runner\Symfony\ConsoleApplicationRunner.php:49
+ Symfony\Component\Runtime\Runner\Symfony\ConsoleApplicationRunner->run() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\vendor\autoload_runtime.php:32
+ require_once() at D:\XAMPP\htdocs\php\RA3\symfony\symfopop\bin\console:15
+
+make:migration [--formatted] [--nowdoc] [--configuration [CONFIGURATION]]
+
